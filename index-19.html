@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom of the Future — Interactive Middle School Math</title>
+<meta name="description" content="Interactive math simulations, lessons and games for Grades 6 to 8, built and classroom-tested by a middle school math teacher. Free, no ads, no data selling.">
+<meta property="og:title" content="Classroom of the Future — Interactive Middle School Math">
+<meta property="og:description" content="See the math move. Interactive simulations, lessons and games for Grades 6 to 8.">
+<meta property="og:url" content="https://classroomsofthefuture.com">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ink: #18233A;
+    --body: #3B4559;
+    --muted: #5F6779;
+    --ground: #F6F5F1;
+    --panel: #FFFFFF;
+    --soft: #FBFAF7;
+    --line: #DEDBD2;
+    --line-soft: #ECEAE3;
+    --accent: #1F5C52;
+    --accent-dark: #163F39;
+    --accent-soft: #E3EEEB;
+    --serif: 'Newsreader', Georgia, serif;
+    --sans: 'Public Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
+  a { color: var(--accent); }
+  a:hover { color: var(--accent-dark); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -0.015em; }
+  .eyebrow { margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+  /* Header */
+  header { border-bottom: 1px solid var(--line); background: var(--ground); position: sticky; top: 0; z-index: 10; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 18px; padding-bottom: 18px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand span { font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+  nav.main { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-size: 15px; }
+  nav.main a { color: var(--muted); text-decoration: none; padding: 10px 0; }
+  nav.main a:hover { color: var(--ink); }
+  nav.main a.cta { background: var(--ink); color: var(--ground); padding: 10px 18px; border-radius: 6px; font-weight: 500; }
+  nav.main a.cta:hover { background: #26314A; color: var(--ground); }
+
+  /* Hero */
+  .hero { padding-top: 88px; padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .hero-text { flex: 1 1 460px; min-width: 0; }
+  .hero h1 { margin: 0; font-size: clamp(46px, 7vw, 68px); line-height: 1.03; letter-spacing: -0.025em; }
+  .hero p.lead { margin: 24px 0 0; font-size: clamp(18px, 2vw, 20px); line-height: 1.6; color: var(--body); max-width: 560px; }
+  .grade-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 500; font-size: 16px; padding: 13px 20px; border-radius: 6px; }
+  .btn-dark { background: var(--ink); color: var(--ground); }
+  .btn-dark:hover { background: #26314A; color: var(--ground); }
+  .btn-line { color: var(--ink); border: 1px solid #C9C5BA; background: var(--panel); }
+  .btn-line:hover { border-color: var(--ink); color: var(--ink); }
+  .hero-figure { flex: 1 1 420px; min-width: 0; margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .fig-head { display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line-soft); font-size: 13px; color: var(--muted); }
+  .fig-head strong { color: var(--ink); font-weight: 600; }
+  .fig-body { padding: 20px 20px 4px; }
+  .fig-note { padding: 12px 20px 16px; font-size: 14px; color: var(--muted); }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); list-style: none; }
+  .stats li { font-size: 15px; color: var(--body); }
+  .stats strong { font-family: var(--serif); font-weight: 500; font-size: 26px; color: var(--ink); margin-right: 8px; }
+
+  section { padding-top: 80px; padding-bottom: 80px; }
+  h2.section-title { margin: 0; font-size: clamp(32px, 4vw, 40px); }
+  p.section-lead { margin: 14px 0 0; font-size: 17px; line-height: 1.6; color: var(--body); max-width: 640px; }
+
+  /* Simulation cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 40px; }
+  .card { text-decoration: none; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .15s ease; }
+  .card:hover { border-color: var(--ink); color: var(--ink); }
+  .card .art { background: var(--soft); border-bottom: 1px solid var(--line-soft); padding: 24px; display: flex; justify-content: center; }
+  .card .txt { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 8px; }
+  .card .meta { font-size: 13px; color: var(--muted); }
+  .card h3 { margin: 0; font-size: 20px; font-weight: 600; }
+  .card p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--body); }
+  .card .go { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--accent); }
+
+  /* Lessons by grade */
+  .band { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .grades { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 40px; }
+  .grade { border: 1px solid var(--line); border-radius: 10px; background: var(--soft); padding: 28px; display: flex; flex-direction: column; }
+  .grade h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 28px; }
+  .grade .count { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+  .grade ul { list-style: none; margin: 20px 0 24px; padding: 0; }
+  .grade li { padding: 12px 0; border-top: 1px solid var(--line-soft); font-size: 15px; display: flex; justify-content: space-between; gap: 12px; }
+  .grade li span.std { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .grade .btn { margin-top: auto; align-self: flex-start; }
+
+  /* Games list */
+  .games { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .games li { border-bottom: 1px solid var(--line); }
+  .games a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; padding: 24px 0; text-decoration: none; color: var(--ink); }
+  .games a:hover .name { color: var(--accent); }
+  .games .name { font-size: 20px; font-weight: 600; flex: 0 0 260px; }
+  .games .desc { font-size: 16px; color: var(--body); flex: 1 1 340px; }
+  .games .go { font-size: 15px; font-weight: 600; color: var(--accent); }
+
+  /* Teachers */
+  .split { display: flex; flex-wrap: wrap; gap: 48px 64px; }
+  .split > div { flex: 1 1 420px; min-width: 0; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px 36px; }
+  .features h3 { margin: 0; font-size: 17px; font-weight: 600; }
+  .features p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--body); }
+
+  .promise { background: var(--accent-soft); padding: 44px 0; }
+  .promise .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+  .promise p { margin: 0; font-family: var(--serif); font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; color: var(--accent-dark); flex: 1 1 520px; }
+  .promise a { font-weight: 600; color: var(--accent-dark); padding: 8px 0; }
+
+  .about p { font-size: 17px; line-height: 1.7; color: var(--body); max-width: 720px; }
+
+  footer { background: var(--ink); color: #C9CEDA; }
+  footer .wrap { padding-top: 44px; padding-bottom: 44px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 32px; font-size: 14px; }
+  footer .name { margin: 0; font-family: var(--serif); font-size: 20px; color: var(--ground); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: center; }
+  footer a { color: #C9CEDA; text-decoration: none; padding: 8px 0; }
+  footer a:hover { color: #FFFFFF; }
+  footer .legal { margin: 0; flex-basis: 100%; border-top: 1px solid #34405A; padding-top: 20px; }
+
+  @media (max-width: 640px) {
+    header { position: static; }
+    .hero { padding-top: 48px; }
+    section { padding-top: 56px; padding-bottom: 56px; }
+    .grade li { flex-direction: column; gap: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Classroom of the Future, home">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="32" height="32" rx="6" stroke="#18233A" stroke-width="1.6"/>
+        <path d="M8 24 L14 16 L19 20 L26 10" stroke="#1F5C52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="26" cy="10" r="2.2" fill="#1F5C52"/>
+      </svg>
+      <span>Classroom of the Future</span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#simulations">Simulations</a>
+      <a href="#lessons">Grades 6–8</a>
+      <a href="#courses">Courses</a>
+      <a href="#games">Games</a>
+      <a href="#teachers">For teachers</a>
+      <a href="#about">About</a>
+      <a class="cta" href="mailto:hello@classroomsofthefuture.com?subject=Classroom%20of%20the%20Future">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">Mathematics · Middle school to calculus</p>
+      <h1 class="serif">See the math move.</h1>
+      <p class="lead">Interactive simulations, lessons and courses, each built and classroom-tested by a practicing math teacher. Students change something, watch what happens, and discover the idea for themselves.</p>
+      <div class="grade-links">
+        <a class="btn btn-dark" href="#simulations">Try a simulation</a>
+        <a class="btn btn-line" href="#courses">Browse courses</a>
+      </div>
+    </div>
+
+    <figure class="hero-figure">
+      <div class="fig-head"><strong>Graph a Line</strong><span>Grade 8 · Linear equations</span></div>
+      <div class="fig-body">
+        <svg viewBox="0 0 460 250" width="100%" role="img" aria-label="A line graphed on a coordinate grid, rising two units for every one unit across, labelled y equals 2x plus 1">
+          <g stroke="#ECEAE3" stroke-width="1">
+            <line x1="30" y1="15" x2="30" y2="235"/><line x1="80" y1="15" x2="80" y2="235"/><line x1="130" y1="15" x2="130" y2="235"/><line x1="180" y1="15" x2="180" y2="235"/><line x1="230" y1="15" x2="230" y2="235"/><line x1="280" y1="15" x2="280" y2="235"/><line x1="330" y1="15" x2="330" y2="235"/><line x1="380" y1="15" x2="380" y2="235"/><line x1="430" y1="15" x2="430" y2="235"/>
+            <line x1="30" y1="35" x2="430" y2="35"/><line x1="30" y1="85" x2="430" y2="85"/><line x1="30" y1="135" x2="430" y2="135"/><line x1="30" y1="185" x2="430" y2="185"/><line x1="30" y1="235" x2="430" y2="235"/>
+          </g>
+          <line x1="230" y1="15" x2="230" y2="235" stroke="#9AA1AE" stroke-width="1.4"/>
+          <line x1="30" y1="135" x2="430" y2="135" stroke="#9AA1AE" stroke-width="1.4"/>
+          <line x1="150" y1="235" x2="330" y2="15" stroke="#18233A" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M230 135 L280 135 L280 74" stroke="#1F5C52" stroke-width="2" fill="none" stroke-dasharray="5 4"/>
+          <text x="255" y="155" font-family="Public Sans, sans-serif" font-size="13" fill="#1F5C52" text-anchor="middle">run 1</text>
+          <text x="290" y="109" font-family="Public Sans, sans-serif" font-size="13" fill="#1F5C52">rise 2</text>
+          <text x="338" y="30" font-family="Newsreader, Georgia, serif" font-size="18" fill="#18233A">y = 2x + 1</text>
+        </svg>
+      </div>
+      <p class="fig-note">Drag the slope and intercept, and the line responds instantly.</p>
+    </figure>
+  </div>
+
+  <div class="wrap">
+    <ul class="stats" aria-label="At a glance">
+      <li><strong>25</strong>lessons, Grades 6–8</li>
+      <li><strong>39</strong>course studios, Geometry to Calculus</li>
+      <li><strong>4</strong>practice games</li>
+      <li><strong>0</strong>ads</li>
+    </ul>
+  </div>
+
+  <section id="simulations" aria-labelledby="sims-h">
+    <div class="wrap">
+      <h2 id="sims-h" class="section-title serif">Featured simulations</h2>
+      <p class="section-lead">Short, focused tools for exploring one idea at a time. Open one on a projector or hand it to students directly.</p>
+      <div class="cards">
+
+        <a class="card" href="/math-interactives/SimultaneousEquations.html">
+          <div class="art">
+            <svg viewBox="0 0 200 110" width="200" height="110" aria-hidden="true"><path d="M10 100 L190 100 M100 10 L100 105" stroke="#9AA1AE" stroke-width="1.2"/><path d="M40 105 L160 10" stroke="#18233A" stroke-width="2.4" stroke-linecap="round"/><path d="M20 30 L180 90" stroke="#1F5C52" stroke-width="2.4" stroke-linecap="round"/><circle cx="113" cy="58" r="4" fill="#18233A"/></svg>
+          </div>
+          <div class="txt">
+            <span class="meta">Linear equations · Grade 8</span>
+            <h3>Graph a Line</h3>
+            <p>Change slope and intercept to watch y = mx + b respond, then find where two lines meet.</p>
+            <span class="go">Open simulation →</span>
+          </div>
+        </a>
+
+        <a class="card" href="/math-interactives/AngleSum.html">
+          <div class="art">
+            <svg viewBox="0 0 200 110" width="200" height="110" aria-hidden="true"><path d="M30 100 L170 100 L80 15 Z" fill="none" stroke="#18233A" stroke-width="2.2" stroke-linejoin="round"/><path d="M52 100 A22 22 0 0 0 46 84" fill="none" stroke="#1F5C52" stroke-width="2"/><path d="M150 100 A20 20 0 0 1 155 86" fill="none" stroke="#1F5C52" stroke-width="2"/><path d="M72 32 A20 20 0 0 0 92 30" fill="none" stroke="#1F5C52" stroke-width="2"/></svg>
+          </div>
+          <div class="txt">
+            <span class="meta">Geometry · Grade 7</span>
+            <h3>Triangle Angle Sum</h3>
+            <p>Reshape any triangle and discover why its three angles always add up to 180°.</p>
+            <span class="go">Open simulation →</span>
+          </div>
+        </a>
+
+        <a class="card" href="/math-interactives/MeatLoversPizza.html">
+          <div class="art">
+            <svg viewBox="0 0 200 110" width="200" height="110" aria-hidden="true"><g fill="none" stroke-width="2"><rect x="20" y="40" width="30" height="30" rx="3" stroke="#18233A"/><rect x="58" y="40" width="30" height="30" rx="3" stroke="#1F5C52"/><rect x="112" y="40" width="30" height="30" rx="3" stroke="#18233A"/><rect x="150" y="40" width="30" height="30" rx="3" stroke="#18233A"/><rect x="112" y="76" width="30" height="30" rx="3" stroke="#1F5C52"/><rect x="150" y="76" width="30" height="30" rx="3" stroke="#1F5C52"/></g><text x="100" y="62" font-family="Newsreader, Georgia, serif" font-size="18" fill="#5F6779" text-anchor="middle">→</text></svg>
+          </div>
+          <div class="txt">
+            <span class="meta">Ratios &amp; proportion · Grade 6</span>
+            <h3>Keep the Ratio</h3>
+            <p>Scale a recipe up and down and see equivalent ratios keep their shape.</p>
+            <span class="go">Open simulation →</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="lessons" class="band" aria-labelledby="lessons-h">
+    <div class="wrap">
+      <h2 id="lessons-h" class="section-title serif">Lessons by grade</h2>
+      <p class="section-lead">Guided lesson sequences, organized by topic. Each lesson names the standard it covers, and lessons unlock in order as students progress.</p>
+      <div class="grades">
+
+        <article class="grade">
+          <h3>Grade 6</h3>
+          <p class="count">12 lessons · 4 topics</p>
+          <ul>
+            <li>Ratios, rates &amp; percent <span class="std">6.RP</span></li>
+            <li>Fractions, decimals &amp; number theory <span class="std">6.NS</span></li>
+            <li>Rational numbers &amp; the coordinate plane <span class="std">6.NS</span></li>
+            <li>Expressions, equations &amp; geometry <span class="std">6.EE · 6.G</span></li>
+          </ul>
+          <a class="btn btn-dark" href="/Grade6.html">Open Grade 6</a>
+        </article>
+
+        <article class="grade">
+          <h3>Grade 7</h3>
+          <p class="count">5 lessons · 4 topics</p>
+          <ul>
+            <li>Equivalent expressions <span class="std">7.EE.A</span></li>
+            <li>Real-world multi-step problems <span class="std">7.EE.B.3</span></li>
+            <li>Solving equations px + q = r <span class="std">7.EE.B.4a</span></li>
+            <li>Writing &amp; solving inequalities <span class="std">7.EE.B.4b</span></li>
+          </ul>
+          <a class="btn btn-dark" href="/Grade7.html">Open Grade 7</a>
+        </article>
+
+        <article class="grade">
+          <h3>Grade 8</h3>
+          <p class="count">8 lessons · 4 topics</p>
+          <ul>
+            <li>Writing &amp; solving equations <span class="std">8.EE.C.7</span></li>
+            <li>Two variables &amp; graphs <span class="std">8.EE.B.5</span></li>
+            <li>Slope &amp; equations of lines <span class="std">8.EE.B.5–6</span></li>
+            <li>Simultaneous equations <span class="std">8.EE.C.8</span></li>
+          </ul>
+          <a class="btn btn-dark" href="/Grade8.html">Open Grade 8</a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="courses" aria-labelledby="courses-h">
+    <div class="wrap">
+      <h2 id="courses-h" class="section-title serif">High school courses</h2>
+      <p class="section-lead">Full courses built from interactive studios, one per unit. Each studio works on its own, so you can drop it into any lesson.</p>
+      <div class="grades">
+
+        <article class="grade">
+          <h3>Geometry</h3>
+          <p class="count">10 studios · 4 units</p>
+          <ul>
+            <li>Points, lines &amp; angles</li>
+            <li>Triangles, congruence &amp; similarity</li>
+            <li>Polygons &amp; circles</li>
+            <li>Area &amp; volume</li>
+          </ul>
+          <a class="btn btn-dark" href="/geometry/">Open Geometry</a>
+        </article>
+
+        <article class="grade">
+          <h3>Algebra 1 &amp; 2</h3>
+          <p class="count">16 studios · 2 courses</p>
+          <ul>
+            <li>Expressions, equations &amp; inequalities</li>
+            <li>Lines, functions &amp; systems</li>
+            <li>Quadratics, polynomials &amp; exponentials</li>
+            <li>Sequences, probability &amp; statistics</li>
+          </ul>
+          <a class="btn btn-dark" href="/algebra/">Open Algebra</a>
+        </article>
+
+        <article class="grade">
+          <h3>Trigonometry &amp; Calculus</h3>
+          <p class="count">13 studios · 2 courses</p>
+          <ul>
+            <li>Right triangles &amp; the unit circle</li>
+            <li>Trig graphs, identities &amp; equations</li>
+            <li>Limits &amp; derivatives</li>
+            <li>Integrals &amp; series</li>
+          </ul>
+          <a class="btn btn-dark" href="/trig-calculus/">Open Trig &amp; Calculus</a>
+        </article>
+
+      </div>
+      <p style="margin:28px 0 0; font-size:16px"><a href="/math/" style="font-weight:600">Browse every tool in the math hub →</a></p>
+    </div>
+  </section>
+
+  <section id="games" class="band" aria-labelledby="games-h">
+    <div class="wrap">
+      <h2 id="games-h" class="section-title serif">Practice through play</h2>
+      <p class="section-lead">Longer, game-based practice with levels and progress, for building fluency once the concept clicks.</p>
+      <ul class="games">
+        <li><a href="/mathquest/"><span class="name">MathQuest</span><span class="desc">Slope, linear equations, graphing and simultaneous equations as a role-playing adventure.</span><span class="go">Play →</span></a></li>
+        <li><a href="/Function-Junction/"><span class="name">Function Junction</span><span class="desc">A practice arena for reading, building and comparing functions.</span><span class="go">Play →</span></a></li>
+        <li><a href="/Geometry-Adventures/"><span class="name">Geometry Adventures</span><span class="desc">Quest-style geometry challenges.</span><span class="go">Play →</span></a></li>
+        <li><a href="/Algebra-1/m3-review.html"><span class="name">Function Explorers</span><span class="desc">A twelve-mission review of functions.</span><span class="go">Play →</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="teachers" aria-labelledby="teachers-h">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">For teachers</p>
+        <h2 id="teachers-h" class="section-title serif">See your whole class at once</h2>
+        <p class="section-lead">Every grade's lessons come with a live teacher dashboard, so you can see who's moving ahead and who needs a hand while the lesson is still running.</p>
+      </div>
+      <div class="features">
+        <div><h3>Live class view</h3><p>Follow each student's progress through the lesson in real time.</p></div>
+        <div><h3>Heatmap &amp; class gaps</h3><p>Spot the questions and skills the class is finding hardest.</p></div>
+        <div><h3>Differentiation &amp; groupings</h3><p>Suggested groups based on how students are doing.</p></div>
+        <div><h3>Hints &amp; broadcast</h3><p>Send a hint to one student or a message to the whole class.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="promise">
+    <div class="wrap">
+      <p>Free to use. No ads, no data selling, and no accounts to create.</p>
+      <a href="/privacy.html">Read our privacy page →</a>
+    </div>
+  </div>
+
+  <section id="about" class="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h2 id="about-h" class="section-title serif">Built in a real classroom</h2>
+      <p>Classroom of the Future was founded by Raazia Ali, a practicing middle school mathematics teacher. Every tool on this site began as something she needed for her own students, and each one is tested in class before it's published.</p>
+      <p>Coming next: an AI math tutor inside the simulations, one that guides students with hints and questions instead of giving away the answer.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="name">Classroom of the Future</p>
+      <p style="margin:6px 0 0">See the math move.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#simulations">Simulations</a>
+      <a href="#lessons">Grades 6–8</a>
+      <a href="#courses">Courses</a>
+      <a href="#games">Games</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="mailto:hello@classroomsofthefuture.com?subject=Classroom%20of%20the%20Future">Contact</a>
+    </nav>
+    <p class="legal">© 2026 Classroom of the Future Inc. · British Columbia, Canada</p>
+  </div>
+</footer>
+
+</body>
+</html>
